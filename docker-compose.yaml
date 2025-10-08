@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: dsa
+      POSTGRES_DB: devinsight
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://admin:dsa@db:5432/devinsight?sslmode=disable
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    depends_on:
+      - db
